@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Satrio</title>
+  <meta name="description" content="Portofolio Satrio Dwi Saipul Bagus, mahasiswa Teknik Informatika di bidang Web Development dan Data Analysis.">
+  <meta name="theme-color" content="#050510">
+
+  <!-- Tailwind CSS v4: hasil kompilasi dari src/input.css (lihat README) -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body class="bg-ink text-gray-100">
+
+<header class="fixed inset-x-0 top-6 z-50 flex justify-center px-3 sm:top-7">
+  <nav id="site-nav" class="nav-pill relative rounded-full p-1.5" aria-label="Navigasi utama">
+
+    <!-- Maskot kecil yang berpindah mengikuti menu aktif -->
+    <span id="nav-mascot" class="pointer-events-none absolute -top-6 left-0 z-10 transition-transform duration-500 ease-out" aria-hidden="true">
+      <!-- Maskot Black Panther: oval ungu gelap (warna Wakanda) dengan kepala panther hitam bermata putih -->
+      <span class="relative block h-9 w-12 -translate-x-1/2 overflow-hidden rounded-[50%] shadow-lg ring-2 ring-slate-300/90"
+        style="background: radial-gradient(circle at 50% 35%, #5b21b6 0%, #2e1065 55%, #170a33 100%);">
+        <svg viewBox="0 0 100 60" class="absolute inset-0 h-full w-full p-0.5" aria-hidden="true">
+          <!-- kepala + telinga -->
+          <path fill="#050507" stroke="#cbd5e1" stroke-width="1.6" stroke-linejoin="round"
+            d="M22 3 L38 16 Q50 12 62 16 L78 3 L86 26 Q88 39 73 49 Q62 57 50 58 Q38 57 27 49 Q12 39 14 26 Z"/>
+          <!-- garis perak di dahi & pipi (corak kostum) -->
+          <path fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-linecap="round"
+            d="M50 17 L50 25 M42 19 L44 25 M58 19 L56 25 M22 34 L31 38 M78 34 L69 38"/>
+          <!-- mata putih menyipit (berkedip) -->
+          <path class="mascot-eye" style="transform-box: fill-box;" fill="#fff" d="M27 29 L45 32 L41 38 Q33 38 27 29 Z"/>
+          <path class="mascot-eye" style="transform-box: fill-box;" fill="#fff" d="M73 29 L55 32 L59 38 Q67 38 73 29 Z"/>
+          <!-- hidung & mulut -->
+          <path fill="#94a3b8" d="M45 43 L55 43 L50 49 Z"/>
+          <path fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-linecap="round" d="M50 49 L50 52 M42 54 Q50 51 58 54"/>
+        </svg>
+      </span>
+      <span class="absolute top-7 left-0 h-3 w-3 -translate-x-1/2 rotate-45" style="background:#2e1065;"></span>
+    </span>
+
+    <ul class="relative flex items-center gap-0.5 sm:gap-2">
+              <li>
+          <a href="#home" data-nav-link="home"
+            class="nav-link block rounded-full px-3.5 py-2 text-sm font-bold sm:px-6 sm:py-2.5 sm:text-base">
+            Home
+          </a>
+        </li>
+              <li>
+          <a href="#about" data-nav-link="about"
+            class="nav-link block rounded-full px-3.5 py-2 text-sm font-bold sm:px-6 sm:py-2.5 sm:text-base">
+            About
+          </a>
+        </li>
+              <li>
+          <a href="#portfolio" data-nav-link="portfolio"
+            class="nav-link block rounded-full px-3.5 py-2 text-sm font-bold sm:px-6 sm:py-2.5 sm:text-base">
+            Portfolio
+          </a>
+        </li>
+              <li>
+          <a href="#contact" data-nav-link="contact"
+            class="nav-link block rounded-full px-3.5 py-2 text-sm font-bold sm:px-6 sm:py-2.5 sm:text-base">
+            Contact
+          </a>
+        </li>
+      
+    </ul>
+  </nav>
+</header>
+<main>
+<!-- Hero: dibuat tinggi supaya ada ruang scroll; isinya menempel (sticky) di layar -->
+<section id="home" data-nav="home" data-theme="dark" data-hero class="relative h-[230vh]">
+  <div class="sticky top-0 h-screen overflow-hidden bg-ink">
+
+    <!-- Latar buram dari foto yang sama, mengisi sisi kiri-kanan -->
+    <img src="assets/images/bg.jpg" alt="" aria-hidden="true"
+      class="absolute inset-0 z-0 h-full w-full scale-125 object-cover opacity-50 blur-2xl">
+
+    <!-- LAYER 1: foto background (tanpa orang) -->
+    <div class="absolute inset-0 z-[1] flex items-center justify-center">
+      <img data-hero-photo src="assets/images/bg.jpg" alt=""
+        class="h-full w-full object-cover object-[40%_50%] will-change-transform md:w-auto md:max-w-none md:object-contain md:[mask-image:linear-gradient(to_right,transparent,#000_22%,#000_78%,transparent)]">
+    </div>
+
+<!-- LAYER 2: judul (di belakang orang) -->
+<div data-hero-title style="z-index:10; padding-bottom:47vh;"
+     class="absolute inset-0 flex items-center justify-center px-4 text-center opacity-0">
+  <h1 style="letter-spacing:0.08em; line-height:1.05;"
+      class="text-5xl font-black text-white uppercase drop-shadow-[0_6px_30px_rgba(0,0,0,0.6)] sm:text-7xl lg:text-8xl">
+    Welcome to<br>my portofolio
+  </h1>
+</div>
+
+<!-- LAYER 3: orang (di depan judul) -->
+<div data-hero-photo style="z-index:20"
+     class="pointer-events-none absolute inset-0 will-change-transform">
+  <div class="absolute inset-x-0 flex justify-center" style="bottom:15%; height:58%;">
+    <img src="assets/images/hero-person.png" alt="Satrio di jalur pendakian Gunung Seminung"
+         style="height:100%; width:auto; max-width:none;">
+  </div>
+</div>
+
+<!-- "Pepohonan": bingkai gelap di tepi yang memudar saat di-scroll -->
+    <div data-hero-trees class="pointer-events-none absolute inset-0 z-30 bg-[radial-gradient(ellipse_at_center,transparent_28%,rgba(2,10,5,0.94)_82%)]"></div>
+
+    <!-- Sapaan awal -->
+    <div data-hero-intro class="absolute inset-x-0 bottom-14 z-40 px-6 text-center sm:bottom-16">
+      <p class="text-sm font-semibold uppercase tracking-[0.3em] text-brand-300">Halo, saya</p>
+      <p class="mt-2 text-2xl font-extrabold sm:text-4xl">Satrio Dwi Saipul Bagus</p>
+      <p class="mt-1 text-base text-gray-300 sm:text-lg">
+        Saya seorang <span id="role-text" class="inline-block font-semibold text-white transition-opacity duration-300">Web Developer</span>
+      </p>
+      <p class="mt-6 text-xs tracking-widest text-gray-400 uppercase">Scroll ke bawah</p>
+    </div>
+
+    <!-- Peralihan halus ke bagian About -->
+    <div data-hero-fade class="pointer-events-none absolute inset-x-0 bottom-0 z-50 h-1/2 bg-linear-to-b from-transparent to-ink opacity-0"></div>
+  </div>
+</section>
+
+
+
+<section id="about" data-nav="about" data-theme="dark"
+  style="padding-top:70vh;"
+  class="contour-dark relative overflow-hidden bg-ink px-4 pb-20 sm:px-6">
+
+  <!-- Jeda kosong: menutup kontur, lalu memudar (bayangan) menuju About Me -->
+  <div aria-hidden="true"
+    style="position:absolute; top:0; left:0; right:0; height:95vh; pointer-events:none; z-index:0;
+           background:linear-gradient(to bottom, #050510 0%, #050510 43%, rgba(5,5,16,0) 100%);"></div>
+
+  <div class="mx-auto max-w-6xl" style="position:relative; z-index:1;">
+
+    <h2 style="margin-bottom:11rem;"
+        class="reveal text-center text-5xl font-black tracking-tight sm:text-6xl lg:text-7xl">About Me</h2>
+          <div class="grid items-end gap-10 lg:grid-cols-[1fr_auto_1fr] lg:gap-14">
+
+      <!-- Kiri: sapaan + nama -->
+      <div class="reveal order-2 text-center lg:order-1 lg:text-left">
+        <p class="text-5xl font-extrabold tracking-tight text-brand-500 sm:text-6xl xl:text-7xl">Hi, I'm</p>
+        <h2 class="mt-1 text-4xl leading-tight font-extrabold tracking-tight sm:text-5xl xl:text-6xl">Satrio Dwi Saipul Bagus</h2>
+              </div>
+
+<!-- Tengah: foto dengan efek kursor -->
+<div class="reveal order-1 flex justify-center lg:order-2">
+
+  <style>
+    /* Di dalam lingkaran kursor, foto dasar dihapus supaya foto kedua benar-benar menggantikannya */
+    [data-photo-reveal].is-hover [data-photo-base] {
+      -webkit-mask-image: radial-gradient(circle 95px at var(--mx, -300px) var(--my, -300px), transparent 55%, #000 100%);
+      mask-image: radial-gradient(circle 95px at var(--mx, -300px) var(--my, -300px), transparent 55%, #000 100%);
+    }
+  </style>
+
+<div data-photo-reveal class="relative cursor-none"
+     style="width:min(30rem, 80vw); aspect-ratio:4/5;
+            transform:translate(0rem, 0rem);
+            filter:drop-shadow(0 0 40px rgba(0,0,0,0.9));
+            -webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 100%);
+            mask-image:linear-gradient(to bottom,#000 72%,transparent 100%);">
+<img data-photo-base src="assets/images/profile.png" alt="Foto Satrio Dwi Saipul Bagus"
+     class="absolute inset-0 h-full w-full"
+     style="object-fit:contain; object-position:bottom; transform:translateY(-6%);">
+<img data-reveal-layer src="assets/images/profilee2.jpg" alt="" aria-hidden="true"
+     class="reveal-layer absolute inset-0 h-full w-full"
+     style="object-fit:contain; object-position:bottom; transform:translate(-3.5%, -1%);">
+<span data-reveal-dot class="pointer-events-none absolute top-0 left-0 hidden h-3 w-3 rounded-full bg-white shadow lg:block"
+          style="transform: translate(var(--mx,-300px), var(--my,-300px)) translate(-50%,-50%)"></span>
+  </div>
+</div>
+
+      <!-- Kanan: paragraf + tombol -->
+      <div class="reveal order-3 text-center lg:text-left">
+        <p class="leading-relaxed text-gray-300 sm:text-lg">
+          Mahasiswa Teknik Informatika di
+          <span class="font-semibold text-white">Universitas Teknokrat Indonesia</span>
+          yang tertarik pada Web Development dan Data Analysis. Saya senang membangun
+          tampilan web yang rapi, responsif, dan mudah digunakan.
+        </p>
+        <a href="#portfolio"
+          class="mt-8 inline-flex items-center gap-2 rounded-xl bg-brand-600 px-6 py-3 font-bold text-white shadow-lg shadow-brand-600/30 transition hover:-translate-y-0.5 hover:bg-brand-500">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
+          View Projects
+        </a>
+      </div>
+    </div>
+
+    <!-- Education & Experience -->
+    <div class="mt-24 grid gap-14 lg:grid-cols-2 lg:gap-20">
+              <div>
+          <h3 class="mb-8 text-2xl font-extrabold">Education</h3>
+          <ol class="relative space-y-8">
+            <span class="absolute top-5 bottom-5 left-5 w-px bg-white/15" aria-hidden="true"></span>
+                          <li class="tl-item relative flex gap-4 sm:gap-5">
+                <span class="tl-num relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gray-800 text-sm font-bold transition">1</span>
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <p class="text-lg font-bold">Universitas Teknokrat Indonesia</p>
+                    
+                      <span class="rounded-full border border-white/15 px-3 py-1 text-xs text-gray-300">2024 – Sekarang</span>
+                    
+                  </div>
+                  <p class="mt-1 text-xl font-extrabold">Teknik Informatika</p>
+                  <p class="mt-1 flex flex-wrap items-center gap-2 text-sm text-gray-400">
+                    Fakultas Teknik dan Ilmu Komputer
+                    <span class="rounded-md border border-white/15 px-2 py-0.5 text-xs text-gray-200">S1</span>
+                  </p>
+                </div>
+              </li>
+                          <li class="tl-item relative flex gap-4 sm:gap-5">
+                <span class="tl-num relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gray-800 text-sm font-bold transition">2</span>
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <p class="text-lg font-bold">SMKN 1 Way Panji</p>
+                    
+                  </div>
+                  <p class="mt-1 text-xl font-extrabold">Sekolah Menengah Kejuruan</p>
+                  <p class="mt-1 flex flex-wrap items-center gap-2 text-sm text-gray-400">
+                    Way Panji, Lampung Selatan
+                    <span class="rounded-md border border-white/15 px-2 py-0.5 text-xs text-gray-200">SMK</span>
+                  </p>
+                </div>
+              </li>
+            
+          </ol>
+        </div>
+              <div>
+          <h3 class="mb-8 text-2xl font-extrabold">Experience</h3>
+          <ol class="relative space-y-8">
+            <span class="absolute top-5 bottom-5 left-5 w-px bg-white/15" aria-hidden="true"></span>
+                          <li class="tl-item relative flex gap-4 sm:gap-5">
+                <span class="tl-num relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gray-800 text-sm font-bold transition">1</span>
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <p class="text-lg font-bold">Proyek Mandiri</p>
+                    
+                      <span class="rounded-full border border-white/15 px-3 py-1 text-xs text-gray-300">2026</span>
+                    
+                  </div>
+                  <p class="mt-1 text-xl font-extrabold">Web Developer</p>
+                  <p class="mt-1 flex flex-wrap items-center gap-2 text-sm text-gray-400">
+                    Portfolio Laravel & MySQL
+                    <span class="rounded-md border border-white/15 px-2 py-0.5 text-xs text-gray-200">Personal</span>
+                  </p>
+                </div>
+              </li>
+            
+          </ol>
+        </div>
+      
+    </div>
+  </div>
+</section>
+
+<section id="skills" data-nav="about" data-theme="dark" class="contour-dark bg-ink px-4 py-20 sm:px-6">
+  <div class="mx-auto max-w-6xl">
+
+    <div class="reveal mb-12">
+      <p class="text-sm font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400">Kemampuan</p>
+      <h2 class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Skills</h2>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-3">
+              <div class="reveal rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+          <div class="flex items-center gap-3">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-100 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                
+              </svg>
+            </span>
+            <h3 class="text-lg font-bold">Frontend</h3>
+          </div>
+
+          <ul class="mt-6 space-y-4">
+                          <li>
+                <div class="mb-1 flex justify-between text-sm font-medium">
+                  <span>HTML</span>
+                  <span class="text-gray-500 dark:text-gray-400">85%</span>
+                </div>
+                <div class="h-2 rounded-full bg-gray-200 dark:bg-gray-800">
+                  <div class="skill-bar h-2 rounded-full bg-brand-500" data-level="85"></div>
+                </div>
+              </li>
+                          <li>
+                <div class="mb-1 flex justify-between text-sm font-medium">
+                  <span>CSS</span>
+                  <span class="text-gray-500 dark:text-gray-400">80%</span>
+                </div>
+                <div class="h-2 rounded-full bg-gray-200 dark:bg-gray-800">
+                  <div class="skill-bar h-2 rounded-full bg-brand-500" data-level="80"></div>
+                </div>
+              </li>
+                          <li>
+                <div class="mb-1 flex justify-between text-sm font-medium">
+                  <span>Tailwind CSS</span>
+                  <span class="text-gray-500 dark:text-gray-400">75%</span>
+                </div>
+                <div class="h-2 rounded-full bg-gray-200 dark:bg-gray-800">
+                  <div class="skill-bar h-2 rounded-full bg-brand-500" data-level="75"></div>
+                </div>
+              </li>
+                          <li>
+                <div class="mb-1 flex justify-between text-sm font-medium">
+                  <span>JavaScript</span>
+                  <span class="text-gray-500 dark:text-gray-400">65%</span>
+                </div>
+                <div class="h-2 rounded-full bg-gray-200 dark:bg-gray-800">
+                  <div class="skill-bar h-2 rounded-full bg-brand-500" data-level="65"></div>
+                </div>
+              </li>
+            
+          </ul>
+        </div>
+              <div class="reveal rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+          <div class="flex items-center gap-3">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-100 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2 3.6 3 8 3s8-1 8-3V7M4 7c0 2 3.6 3 8 3s8-1 8-3M4 7c0-2 3.6-3 8-3s8 1 8 3M4 12c0 2 3.6 3 8 3s8-1 8-3" />
+                
+              </svg>
+            </span>
+            <h3 class="text-lg font-bold">Backend & Database</h3>
+          </div>
+
+          <ul class="mt-6 space-y-4">
+                          <li>
+                <div class="mb-1 flex justify-between text-sm font-medium">
+                  <span>PHP</span>
+                  <span class="text-gray-500 dark:text-gray-400">70%</span>
+                </div>
+                <div class="h-2 rounded-full bg-gray-200 dark:bg-gray-800">
+                  <div class="skill-bar h-2 rounded-full bg-brand-500" data-level="70"></div>
+                </div>
+              </li>
+                          <li>
+                <div class="mb-1 flex justify-between text-sm font-medium">
+                  <span>Laravel</span>
+                  <span class="text-gray-500 dark:text-gray-400">60%</span>
+                </div>
+                <div class="h-2 rounded-full bg-gray-200 dark:bg-gray-800">
+                  <div class="skill-bar h-2 rounded-full bg-brand-500" data-level="60"></div>
+                </div>
+              </li>
+                          <li>
+                <div class="mb-1 flex justify-between text-sm font-medium">
+                  <span>MySQL</span>
+                  <span class="text-gray-500 dark:text-gray-400">70%</span>
+                </div>
+                <div class="h-2 rounded-full bg-gray-200 dark:bg-gray-800">
+                  <div class="skill-bar h-2 rounded-full bg-brand-500" data-level="70"></div>
+                </div>
+              </li>
+            
+          </ul>
+        </div>
+              <div class="reveal rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+          <div class="flex items-center gap-3">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-100 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                
+              </svg>
+            </span>
+            <h3 class="text-lg font-bold">Tools</h3>
+          </div>
+
+          <ul class="mt-6 space-y-4">
+                          <li>
+                <div class="mb-1 flex justify-between text-sm font-medium">
+                  <span>Git & GitHub</span>
+                  <span class="text-gray-500 dark:text-gray-400">65%</span>
+                </div>
+                <div class="h-2 rounded-full bg-gray-200 dark:bg-gray-800">
+                  <div class="skill-bar h-2 rounded-full bg-brand-500" data-level="65"></div>
+                </div>
+              </li>
+                          <li>
+                <div class="mb-1 flex justify-between text-sm font-medium">
+                  <span>VS Code</span>
+                  <span class="text-gray-500 dark:text-gray-400">85%</span>
+                </div>
+                <div class="h-2 rounded-full bg-gray-200 dark:bg-gray-800">
+                  <div class="skill-bar h-2 rounded-full bg-brand-500" data-level="85"></div>
+                </div>
+              </li>
+                          <li>
+                <div class="mb-1 flex justify-between text-sm font-medium">
+                  <span>XAMPP</span>
+                  <span class="text-gray-500 dark:text-gray-400">75%</span>
+                </div>
+                <div class="h-2 rounded-full bg-gray-200 dark:bg-gray-800">
+                  <div class="skill-bar h-2 rounded-full bg-brand-500" data-level="75"></div>
+                </div>
+              </li>
+            
+          </ul>
+        </div>
+      
+    </div>
+
+  </div>
+</section>
+<!-- Tulisan raksasa yang membesar saat di-scroll, lalu "membuka" halaman portofolio yang terang -->
+<section id="portfolio" data-nav="portfolio" data-theme="dark" data-stage class="relative h-[260vh]">
+  <div class="contour-dark sticky top-0 flex h-screen items-center justify-center overflow-hidden bg-ink">
+    <h2 data-stage-title class="-rotate-3 text-[21vw] leading-none font-black tracking-tight whitespace-nowrap text-gray-50 uppercase select-none will-change-transform">Portfolio</h2>
+    <div data-stage-light class="pointer-events-none absolute inset-0 bg-gray-50 opacity-0"></div>
+  </div>
+</section>
+
+<section id="portfolio-content" data-nav="portfolio" data-theme="light" class="contour-light bg-gray-50 px-4 pt-32 pb-20 text-gray-900 sm:px-6">
+  <div class="mx-auto max-w-6xl">
+    <h2 class="reveal text-center text-5xl font-black tracking-tight text-gray-950 sm:text-6xl">Portofolio</h2>
+    <div class="reveal mx-auto mt-8 grid max-w-3xl grid-cols-3 gap-2 rounded-2xl bg-white p-2 shadow-lg shadow-slate-900/5" role="tablist"><button type="button" role="tab" data-tab="projects" class="tab-btn flex flex-col items-center gap-1.5 rounded-xl px-2 py-4 text-sm font-bold sm:text-base is-active">
+  <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
+  Projects
+</button><button type="button" role="tab" data-tab="certificates" class="tab-btn flex flex-col items-center gap-1.5 rounded-xl px-2 py-4 text-sm font-bold sm:text-base">
+  <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15a6 6 0 100-12 6 6 0 000 12zm-3 4.5L12 17l3 2.5V14.5a8 8 0 01-6 0v5z" /></svg>
+  Certificates
+</button><button type="button" role="tab" data-tab="awards" class="tab-btn flex flex-col items-center gap-1.5 rounded-xl px-2 py-4 text-sm font-bold sm:text-base">
+  <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-5-18h10v5a5 5 0 01-10 0V3zm10 2h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3" /></svg>
+  Awards
+</button></div>
+    <div data-panel="projects" class="mt-12">
+      <div class="relative">
+        <div data-carousel class="flex snap-x snap-mandatory gap-6 overflow-x-auto px-1 pt-1 pb-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+<div class="w-[85%] shrink-0 snap-start sm:w-[26rem]">
+  <article class="group flex h-full flex-col rounded-3xl bg-white p-3 text-gray-900 shadow-[0_12px_40px_-14px_rgba(15,23,42,0.25)] transition hover:-translate-y-1">
+    <div class="relative flex h-48 items-center justify-center overflow-hidden rounded-2xl bg-linear-to-br from-brand-500 to-brand-900 text-5xl font-extrabold text-white/90">
+      <span aria-hidden="true">01</span>
+      <img src="assets/images/project-1.png" alt="Tampilan Website Portofolio Pribadi" class="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-105" loading="lazy" onerror="this.remove()">
+    </div>
+    <div class="flex flex-1 flex-col px-2 pt-5 pb-2">
+      <h3 class="text-xl font-extrabold">Website Portofolio Pribadi</h3>
+      <p class="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-gray-600">Website portofolio responsif dengan mode gelap dan terang, dibangun bertahap dari frontend hingga dashboard admin.</p>
+      <div class="mt-4 flex flex-wrap gap-2"><span class="rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-700">Tailwind CSS</span><span class="rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-700">Laravel</span><span class="rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-700">MySQL</span></div>
+    </div>
+  </article>
+</div><div class="w-[85%] shrink-0 snap-start sm:w-[26rem]">
+  <article class="group flex h-full flex-col rounded-3xl bg-white p-3 text-gray-900 shadow-[0_12px_40px_-14px_rgba(15,23,42,0.25)] transition hover:-translate-y-1">
+    <div class="relative flex h-48 items-center justify-center overflow-hidden rounded-2xl bg-linear-to-br from-brand-600 to-gray-900 text-5xl font-extrabold text-white/90">
+      <span aria-hidden="true">02</span>
+      <img src="assets/images/project-2.jpg" alt="Tampilan Sistem Manajemen Tugas" class="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-105" loading="lazy" onerror="this.remove()">
+    </div>
+    <div class="flex flex-1 flex-col px-2 pt-5 pb-2">
+      <h3 class="text-xl font-extrabold">Sistem Manajemen Tugas</h3>
+      <p class="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-gray-600">Aplikasi untuk mencatat, mengelompokkan, dan memantau tugas harian dengan status yang mudah diperbarui.</p>
+      <div class="mt-4 flex flex-wrap gap-2"><span class="rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-700">PHP</span><span class="rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-700">MySQL</span><span class="rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-700">JavaScript</span></div>
+    </div>
+  </article>
+</div><div class="w-[85%] shrink-0 snap-start sm:w-[26rem]">
+  <article class="group flex h-full flex-col rounded-3xl bg-white p-3 text-gray-900 shadow-[0_12px_40px_-14px_rgba(15,23,42,0.25)] transition hover:-translate-y-1">
+    <div class="relative flex h-48 items-center justify-center overflow-hidden rounded-2xl bg-linear-to-br from-brand-400 to-brand-800 text-5xl font-extrabold text-white/90">
+      <span aria-hidden="true">03</span>
+      <img src="assets/images/project-3.png" alt="Tampilan Dashboard Analisis Data" class="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-105" loading="lazy" onerror="this.remove()">
+    </div>
+    <div class="flex flex-1 flex-col px-2 pt-5 pb-2">
+      <h3 class="text-xl font-extrabold">Dashboard Analisis Data</h3>
+      <p class="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-gray-600">Dashboard sederhana yang merangkum data menjadi tabel dan grafik agar mudah dibaca dan dibandingkan.</p>
+      <div class="mt-4 flex flex-wrap gap-2"><span class="rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-700">Python</span><span class="rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-700">Excel</span><span class="rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-700">Data Visualization</span></div>
+    </div>
+  </article>
+</div>
+        </div>
+        <button type="button" data-carousel-prev aria-label="Sebelumnya" class="absolute top-1/2 -left-2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-brand-600 text-white shadow-lg transition hover:bg-brand-700 md:flex"><svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg></button>
+        <button type="button" data-carousel-next aria-label="Berikutnya" class="absolute top-1/2 -right-2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-brand-600 text-white shadow-lg transition hover:bg-brand-700 md:flex"><svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg></button>
+      </div>
+    </div>
+    <div data-panel="certificates" class="mt-12 hidden"><p class="text-center text-gray-600">Belum ada sertifikat yang ditampilkan.</p></div>
+    <div data-panel="awards" class="mt-12 hidden"><p class="text-center text-gray-600">Belum ada penghargaan yang ditampilkan.</p></div>
+  </div>
+</section>
+<style>
+  #memories { --span: 331; height: calc(100vh + var(--span) * 1vh); }
+  #memories .mem { left: 50%; top: 50%; width: clamp(165px, 19vw, 350px); will-change: transform, opacity, translate, scale; }
+  @media (max-width: 767px) {
+    #memories .mem { width: 50vw; }
+  }
+</style>
+
+<section id="memories" data-nav="portfolio" data-theme="light" data-memories data-span="331" data-step="24"
+  class="relative text-gray-900">
+  <div class="contour-light bg-gray-50" style="position:sticky; top:0; height:100vh; overflow:hidden;">
+
+    <div data-memories-title class="pointer-events-none text-center" style="position:absolute; top:6.5rem; left:0; right:0; z-index:100;">
+      <p class="text-sm font-bold tracking-widest text-brand-600 uppercase">Kenangan</p>
+      <h2 class="mt-1 text-3xl font-black tracking-tight sm:text-4xl">Memories</h2>
+    </div>
+
+          <figure data-memory data-index="0" data-seed="0" data-depth="3"
+        class="mem overflow-hidden rounded-2xl bg-linear-to-br from-brand-200 to-brand-500 shadow-xl shadow-slate-900/20"
+        style="position:absolute; translate:-50% -50%; aspect-ratio:3/4; margin:0; opacity:0; visibility:hidden;">
+        <span class="absolute inset-0 flex items-center justify-center px-3 text-center text-sm font-bold text-white/90" aria-hidden="true">Gunung Seminung</span>
+        
+          <img src="assets/images/memories/1.jpeg" alt="Gunung Seminung" loading="lazy" decoding="async" draggable="false"
+            style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;" onerror="this.remove()">
+        
+      </figure>
+          <figure data-memory data-index="1" data-seed="1" data-depth="2"
+        class="mem overflow-hidden rounded-2xl bg-linear-to-br from-brand-200 to-brand-500 shadow-xl shadow-slate-900/20"
+        style="position:absolute; translate:-50% -50%; aspect-ratio:3/4; margin:0; opacity:0; visibility:hidden;">
+        <span class="absolute inset-0 flex items-center justify-center px-3 text-center text-sm font-bold text-white/90" aria-hidden="true"></span>
+        
+          <img src="assets/images/memories/2.jpeg" alt="Kenangan 2" loading="lazy" decoding="async" draggable="false"
+            style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;" onerror="this.remove()">
+        
+      </figure>
+          <figure data-memory data-index="2" data-seed="2" data-depth="1"
+        class="mem overflow-hidden rounded-2xl bg-linear-to-br from-brand-200 to-brand-500 shadow-xl shadow-slate-900/20"
+        style="position:absolute; translate:-50% -50%; aspect-ratio:3/4; margin:0; opacity:0; visibility:hidden;">
+        <span class="absolute inset-0 flex items-center justify-center px-3 text-center text-sm font-bold text-white/90" aria-hidden="true"></span>
+        
+          <img src="assets/images/memories/3.jpeg" alt="Kenangan 3" loading="lazy" decoding="async" draggable="false"
+            style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;" onerror="this.remove()">
+        
+      </figure>
+          <figure data-memory data-index="3" data-seed="3" data-depth="3"
+        class="mem overflow-hidden rounded-2xl bg-linear-to-br from-brand-200 to-brand-500 shadow-xl shadow-slate-900/20"
+        style="position:absolute; translate:-50% -50%; aspect-ratio:3/4; margin:0; opacity:0; visibility:hidden;">
+        <span class="absolute inset-0 flex items-center justify-center px-3 text-center text-sm font-bold text-white/90" aria-hidden="true"></span>
+        
+          <img src="assets/images/memories/4.jpeg" alt="Kenangan 4" loading="lazy" decoding="async" draggable="false"
+            style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;" onerror="this.remove()">
+        
+      </figure>
+          <figure data-memory data-index="4" data-seed="4" data-depth="2"
+        class="mem overflow-hidden rounded-2xl bg-linear-to-br from-brand-200 to-brand-500 shadow-xl shadow-slate-900/20"
+        style="position:absolute; translate:-50% -50%; aspect-ratio:3/4; margin:0; opacity:0; visibility:hidden;">
+        <span class="absolute inset-0 flex items-center justify-center px-3 text-center text-sm font-bold text-white/90" aria-hidden="true"></span>
+        
+          <img src="assets/images/memories/5.jpeg" alt="Kenangan 5" loading="lazy" decoding="async" draggable="false"
+            style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;" onerror="this.remove()">
+        
+      </figure>
+          <figure data-memory data-index="5" data-seed="5" data-depth="1"
+        class="mem overflow-hidden rounded-2xl bg-linear-to-br from-brand-200 to-brand-500 shadow-xl shadow-slate-900/20"
+        style="position:absolute; translate:-50% -50%; aspect-ratio:3/4; margin:0; opacity:0; visibility:hidden;">
+        <span class="absolute inset-0 flex items-center justify-center px-3 text-center text-sm font-bold text-white/90" aria-hidden="true"></span>
+        
+          <img src="assets/images/memories/6.jpeg" alt="Kenangan 6" loading="lazy" decoding="async" draggable="false"
+            style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;" onerror="this.remove()">
+        
+      </figure>
+          <figure data-memory data-index="6" data-seed="6" data-depth="3"
+        class="mem overflow-hidden rounded-2xl bg-linear-to-br from-brand-200 to-brand-500 shadow-xl shadow-slate-900/20"
+        style="position:absolute; translate:-50% -50%; aspect-ratio:3/4; margin:0; opacity:0; visibility:hidden;">
+        <span class="absolute inset-0 flex items-center justify-center px-3 text-center text-sm font-bold text-white/90" aria-hidden="true"></span>
+        
+          <img src="assets/images/memories/7.jpeg" alt="Kenangan 7" loading="lazy" decoding="async" draggable="false"
+            style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;" onerror="this.remove()">
+        
+      </figure>
+          <figure data-memory data-index="7" data-seed="7" data-depth="2"
+        class="mem overflow-hidden rounded-2xl bg-linear-to-br from-brand-200 to-brand-500 shadow-xl shadow-slate-900/20"
+        style="position:absolute; translate:-50% -50%; aspect-ratio:3/4; margin:0; opacity:0; visibility:hidden;">
+        <span class="absolute inset-0 flex items-center justify-center px-3 text-center text-sm font-bold text-white/90" aria-hidden="true"></span>
+        
+          <img src="assets/images/memories/8.jpeg" alt="Kenangan 8" loading="lazy" decoding="async" draggable="false"
+            style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;" onerror="this.remove()">
+        
+      </figure>
+          <figure data-memory data-index="8" data-seed="8" data-depth="1"
+        class="mem overflow-hidden rounded-2xl bg-linear-to-br from-brand-200 to-brand-500 shadow-xl shadow-slate-900/20"
+        style="position:absolute; translate:-50% -50%; aspect-ratio:3/4; margin:0; opacity:0; visibility:hidden;">
+        <span class="absolute inset-0 flex items-center justify-center px-3 text-center text-sm font-bold text-white/90" aria-hidden="true"></span>
+        
+          <img src="assets/images/memories/9.jpeg" alt="Kenangan 9" loading="lazy" decoding="async" draggable="false"
+            style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;" onerror="this.remove()">
+        
+      </figure>
+    
+
+  </div>
+</section>
+
+<section id="contact" data-nav="contact" data-theme="light" class="contour-light bg-gray-50 px-4 pt-28 pb-24 text-gray-900 sm:px-6">
+  <div class="mx-auto max-w-6xl">
+
+    <div class="reveal mb-12">
+      <p class="text-sm font-semibold uppercase tracking-widest text-brand-600">Contact</p>
+      <h2 class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Hubungi Saya</h2>
+    </div>
+
+    
+    <div class="grid gap-12 lg:grid-cols-2">
+
+      <!-- Info kontak -->
+      <div>
+        <p class="max-w-md leading-relaxed text-gray-600">
+          Punya pertanyaan, ide proyek, atau ingin berkolaborasi? Kirim pesan
+          melalui formulir atau hubungi saya lewat kontak berikut.
+        </p>
+
+        <ul class="mt-8 space-y-4">
+          <li class="flex items-center gap-4">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-brand-700">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </span>
+            <div>
+              <p class="text-sm text-gray-500">Email</p>
+              <a href="mailto:satrio@example.com" class="font-medium hover:text-brand-600">satrio@example.com</a>
+            </div>
+          </li>
+
+          <li class="flex items-center gap-4">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-brand-700">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </span>
+            <div>
+              <p class="text-sm text-gray-500">Lokasi</p>
+              <p class="font-medium">Bandar Lampung, Indonesia</p>
+            </div>
+          </li>
+
+          <li class="flex items-center gap-4">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-brand-700">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+              </svg>
+            </span>
+            <div>
+              <p class="text-sm text-gray-500">GitHub</p>
+              <a href="https://github.com/satriodwisaipulbagus-star" target="_blank" rel="noopener noreferrer" class="font-medium hover:text-brand-600">github.com/satriodwisaipulbagus-star</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Formulir: membuka aplikasi email dengan pesan yang sudah terisi -->
+      <form id="contact-form" data-email="satrio@example.com"
+        class="reveal space-y-5 rounded-2xl border border-gray-200 bg-white p-6 shadow-xl shadow-slate-900/10 sm:p-8">
+
+        <div>
+          <label for="name" class="mb-1.5 block text-sm font-medium">Nama</label>
+          <input id="name" name="name" type="text" required maxlength="100" placeholder="Nama lengkap Anda"
+            class="w-full rounded-lg border bg-white px-4 py-2.5 text-gray-900 placeholder-gray-400 transition focus:outline-none focus:ring-2 focus:ring-brand-400/40 border-gray-300 focus:border-brand-500">
+        </div>
+
+        <div>
+          <label for="email" class="mb-1.5 block text-sm font-medium">Email</label>
+          <input id="email" name="email" type="email" required maxlength="255" placeholder="nama@email.com"
+            class="w-full rounded-lg border bg-white px-4 py-2.5 text-gray-900 placeholder-gray-400 transition focus:outline-none focus:ring-2 focus:ring-brand-400/40 border-gray-300 focus:border-brand-500">
+        </div>
+
+        <div>
+          <label for="subject" class="mb-1.5 block text-sm font-medium">Subjek</label>
+          <input id="subject" name="subject" type="text" required maxlength="150" placeholder="Topik pesan"
+            class="w-full rounded-lg border bg-white px-4 py-2.5 text-gray-900 placeholder-gray-400 transition focus:outline-none focus:ring-2 focus:ring-brand-400/40 border-gray-300 focus:border-brand-500">
+        </div>
+
+        <div>
+          <label for="message" class="mb-1.5 block text-sm font-medium">Pesan</label>
+          <textarea id="message" name="message" rows="5" required maxlength="2000" placeholder="Tulis pesan Anda di sini..."
+            class="resize-y w-full rounded-lg border bg-white px-4 py-2.5 text-gray-900 placeholder-gray-400 transition focus:outline-none focus:ring-2 focus:ring-brand-400/40 border-gray-300 focus:border-brand-500"></textarea>
+        </div>
+
+        <button type="submit"
+          class="w-full rounded-lg bg-brand-600 px-6 py-3 font-semibold text-white shadow-lg shadow-brand-600/30 transition hover:-translate-y-0.5 hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-400 focus:ring-offset-2">
+          Kirim Pesan
+        </button>
+      </form>
+
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="border-t border-gray-200 bg-gray-100 px-4 py-10 sm:px-6 dark:border-gray-800 dark:bg-gray-900">
+  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 md:flex-row">
+
+    <a href="#home" class="text-lg font-bold tracking-tight">
+      Portfolio <span class="text-brand-600 dark:text-brand-400">Satrio</span>
+    </a>
+
+    <ul class="flex flex-wrap justify-center gap-6 text-sm text-gray-600 dark:text-gray-400">
+      <li><a href="#about" class="transition hover:text-brand-600 dark:hover:text-brand-400">About</a></li>
+      <li><a href="#skills" class="transition hover:text-brand-600 dark:hover:text-brand-400">Skills</a></li>
+      <li><a href="#portfolio" class="transition hover:text-brand-600 dark:hover:text-brand-400">Projects</a></li>
+      <li><a href="#contact" class="transition hover:text-brand-600 dark:hover:text-brand-400">Contact</a></li>
+    </ul>
+
+    <p class="text-sm text-gray-500 dark:text-gray-400">
+      &copy; <span id="year">2026</span> Satrio Dwi Saipul Bagus
+    </p>
+  </div>
+</footer>
+
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>
