@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/* Beri tahu Tailwind di mana mencari class yang dipakai */
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+/* Public site selalu tampil gelap; bagian terang memakai class eksplisit */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Palet: biru (brand) + navy gelap (ink) */
+@theme {
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-300: #93c5fd;
+  --color-brand-400: #60a5fa;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+  --color-brand-800: #1e40af;
+  --color-brand-900: #1e3a8a;
+  --color-ink: #050510;
+}
+
+html { scroll-behavior: smooth; }
+
+/* Latar garis kontur (URL diisi dari layout lewat variabel CSS) */
+.contour-dark  { background-image: var(--contour-dark);  background-size: 1000px auto; }
+.contour-light { background-image: var(--contour-light); background-size: 1000px auto; }
+
+/* ===== Navbar pil + maskot ===== */
+.nav-pill {
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+  transition: background 0.4s, border-color 0.4s, box-shadow 0.4s;
+}
+.nav-pill .nav-link { color: #fff; transition: background 0.3s, color 0.3s; }
+.nav-pill.nav-light {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(15, 23, 42, 0.06);
+  box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.25);
+}
+.nav-pill.nav-light .nav-link { color: #0f172a; }
+.nav-pill .nav-link.is-active {
+  background: var(--color-brand-600);
+  color: #fff;
+  box-shadow: 0 6px 20px -4px rgba(37, 99, 235, 0.7);
+}
+.mascot-eye { animation: blink 4.5s infinite; transform-origin: center; }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+
+/* ===== Foto About: area di sekitar kursor berganti foto ===== */
+.reveal-layer {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  -webkit-mask-image: radial-gradient(circle 95px at var(--mx, -300px) var(--my, -300px), #000 55%, transparent 100%);
+  mask-image: radial-gradient(circle 95px at var(--mx, -300px) var(--my, -300px), #000 55%, transparent 100%);
+}
+.is-hover .reveal-layer { opacity: 1; }
+
+/* ===== Timeline ===== */
+.tl-item { opacity: 0.35; transition: opacity 0.5s ease; }
+.tl-item.is-active { opacity: 1; }
+.tl-item.is-active .tl-num { background: #fff; color: var(--color-ink); box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.12); }
+
+/* ===== Tab portfolio ===== */
+.tab-btn { color: #334155; transition: background 0.25s, color 0.25s; }
+.tab-btn.is-active {
+  background: var(--color-brand-600);
+  color: #fff;
+  box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.6);
+}
+
+/* ===== Kenangan ===== */
+.memory { transform: rotate(var(--r, 0deg)); transition: transform 0.35s ease, box-shadow 0.35s ease; }
+.memory:hover { transform: rotate(0deg) scale(1.06); z-index: 10; }
+
+/* Animasi muncul saat scroll */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* Bar skill */
+.skill-bar { width: 0; transition: width 1s ease-out 0.2s; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .skill-bar, .mascot-eye { transition: none; animation: none; }
+  .tl-item { opacity: 1; }
+}
