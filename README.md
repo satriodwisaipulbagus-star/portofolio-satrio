@@ -1,11 +1,11 @@
-# Portofolio Web - Latihan 5a (RESTful API - GET Endpoints)
+# Portofolio Web - Latihan 5b (RESTful API - POST & Validasi)
 
 | Identitas | Keterangan |
 |:---|:---|
 | Nama | Satrio Dwi Saipul Bagus |
 | NPM | 24312117 |
 | Kelas | IF 24 CX |
-| Branch | `Lat-5a_RestAPI_GET` |
+| Branch | `Lat-5b_RestAPI_POST` |
 
 ## Versi yang Dipakai dan Alasannya
 
@@ -127,6 +127,7 @@ php artisan db:seed --class=PortfolioSeeder   # isi ulang tanpa menghapus tabel
 | `php artisan make:controller Api/PortfolioController --api` | Membuat controller API di subfolder `Api/`. |
 | `php artisan route:list --path=api/portfolio` | Melihat daftar rute API portofolio. |
 | `php artisan route:clear` | Membersihkan cache rute setelah `routes/api.php` diubah. |
+| `php artisan make:request StoreMessageRequest` | Membuat kelas Form Request untuk validasi. |
 
 ## RESTful API (Latihan 5a)
 
@@ -140,6 +141,7 @@ Semua endpoint bersifat read-only (GET), tanpa autentikasi, dan mengembalikan JS
 | GET | `/api/portfolio/projects/{slug}` | Detail satu proyek; `404` jika slug tidak ada |
 | GET | `/api/portfolio/experiences` | Riwayat pendidikan dan pengalaman |
 | GET | `/api/portfolio/certificates` | Daftar sertifikat |
+| POST | `/api/portfolio/messages` | Mengirim pesan dari formulir kontak (Latihan 5b) |
 
 Endpoint `/projects` juga mendukung query parameter opsional: `?featured=true`, `?search=laravel`, `?sort=latest|oldest|title`, dan `?page=1&per_page=6`.
 
@@ -170,6 +172,48 @@ Nama field di JSON (`name`, `title`, `avatar_url`, `repo_url`, `icon_class`) sen
 N+1 terjadi ketika aplikasi mengambil N data induk dengan 1 query, lalu menjalankan 1 query lagi untuk setiap data induk itu guna mengambil relasinya. Misalnya 3 proyek tanpa `with()` menghasilkan 1 + 3 = 4 query, dan 100 proyek menghasilkan 101 query, sehingga API makin lambat seiring bertambahnya data.
 
 Solusinya adalah eager loading: `Project::with('skills')->get()`. Eloquent hanya menjalankan 2 query (satu untuk proyek, satu untuk semua skill dari proyek-proyek itu), berapa pun jumlah proyeknya. Eager loading dipakai di `projects()` dan `projectDetail()`.
+
+## Endpoint POST: Kirim Pesan (Latihan 5b)
+
+`POST /api/portfolio/messages` menerima pesan dari formulir kontak dan menyimpannya ke tabel `messages`.
+
+Contoh payload:
+
+```json
+{
+  "sender_name": "Budi Santoso",
+  "sender_email": "budi.santoso@gmail.com",
+  "subject": "Tawaran Wawancara Kerja Web Developer",
+  "body": "Halo, kami telah mereview website portofolio Anda dan tertarik untuk berdiskusi."
+}
+```
+
+### Aturan validasi (`StoreMessageRequest`)
+
+| Field | Aturan |
+|:---|:---|
+| `sender_name` | wajib, teks, 3 sampai 100 karakter |
+| `sender_email` | wajib, format email valid (`email:rfc,dns`), maksimal 255 karakter |
+| `subject` | wajib, teks, 3 sampai 150 karakter |
+| `body` | wajib, teks, 10 sampai 2000 karakter |
+
+Pesan kesalahan ditulis dalam Bahasa Indonesia, dan respons gagal selalu berupa JSON walaupun klien lupa mengirim header `Accept: application/json`.
+
+### Kode status HTTP yang dipakai
+
+| Status | Kapan |
+|:---|:---|
+| `201 Created` | Pesan berhasil disimpan (ada resource baru di database) |
+| `422 Unprocessable Entity` | JSON benar, tetapi isinya melanggar aturan validasi |
+| `429 Too Many Requests` | Lebih dari 5 request per menit dari satu IP (`throttle:5,1`) |
+
+### Keamanan
+
+- **Form Request:** validasi dipisahkan dari controller, sehingga method `storeMessage()` hanya dijalankan kalau data sudah lolos validasi.
+- **`validated()` bukan `all()`:** hanya empat field resmi yang diambil. Field yang disusupkan klien, seperti `is_read` atau `role`, dibuang.
+- **`$fillable` di model `Message`:** hanya empat kolom yang boleh diisi massal. `is_read` sengaja tidak dimasukkan, jadi pengunjung tidak bisa menandai pesannya sendiri sebagai sudah dibaca.
+- **Anti-XSS:** `strip_tags()` menghapus tag HTML sebelum disimpan, agar skrip berbahaya tidak tereksekusi saat admin membuka pesan nanti.
+- **Rate limiting:** `throttle:5,1` membatasi spam dari satu alamat IP.
 
 ## Screenshot
 
@@ -218,3 +262,17 @@ Solusinya adalah eager loading: `Project::with('skills')->get()`. Eloquent hanya
 **GET /api/portfolio/projects/slug-tidak-ada (404 Not Found)**
 
 ![Endpoint 404](docs/api-404.png)
+
+### Pengujian POST (Latihan 5b)
+
+**POST dengan data tidak valid (422 Unprocessable Entity)**
+
+![POST 422](docs/api-post-422.png)
+
+**POST dengan data valid (201 Created)**
+
+![POST 201](docs/api-post-201.png)
+
+**Data pesan tersimpan di tabel `messages`**
+
+![Tabel messages](docs/db-messages.png)
