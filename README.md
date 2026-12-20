@@ -1,11 +1,11 @@
-# Portofolio Web - Latihan 4b (Migration, Model & Seeder)
+# Portofolio Web - Latihan 5a (RESTful API - GET Endpoints)
 
 | Identitas | Keterangan |
 |:---|:---|
 | Nama | Satrio Dwi Saipul Bagus |
 | NPM | 24312117 |
 | Kelas | IF 24 CX |
-| Branch | `Lat-4b_DatabaseModel` |
+| Branch | `Lat-5a_RestAPI_GET` |
 
 ## Versi yang Dipakai dan Alasannya
 
@@ -123,6 +123,53 @@ php artisan db:seed --class=PortfolioSeeder   # isi ulang tanpa menghapus tabel
 | `php artisan tinker` | Mencoba query dan relasi Eloquent secara interaktif. |
 | `php artisan config:clear` | Membersihkan cache konfigurasi setelah `.env` diubah. |
 | `php artisan serve` | Menjalankan server pengembangan lokal. |
+| `php artisan install:api` | Mengaktifkan routing API di Laravel 11 (membuat `routes/api.php`, memasang Sanctum). |
+| `php artisan make:controller Api/PortfolioController --api` | Membuat controller API di subfolder `Api/`. |
+| `php artisan route:list --path=api/portfolio` | Melihat daftar rute API portofolio. |
+| `php artisan route:clear` | Membersihkan cache rute setelah `routes/api.php` diubah. |
+
+## RESTful API (Latihan 5a)
+
+Semua endpoint bersifat read-only (GET), tanpa autentikasi, dan mengembalikan JSON dengan amplop yang sama: `status`, `message`, dan `data`.
+
+| Method | Endpoint | Fungsi |
+|:---|:---|:---|
+| GET | `/api/portfolio/profile` | Profil pemilik portofolio |
+| GET | `/api/portfolio/skills` | Daftar skill (diurutkan per kategori) |
+| GET | `/api/portfolio/projects` | Daftar proyek beserta skill-nya |
+| GET | `/api/portfolio/projects/{slug}` | Detail satu proyek; `404` jika slug tidak ada |
+| GET | `/api/portfolio/experiences` | Riwayat pendidikan dan pengalaman |
+| GET | `/api/portfolio/certificates` | Daftar sertifikat |
+
+Endpoint `/projects` juga mendukung query parameter opsional: `?featured=true`, `?search=laravel`, `?sort=latest|oldest|title`, dan `?page=1&per_page=6`.
+
+Contoh respons `GET /api/portfolio/profile`:
+
+```json
+{
+  "status": "success",
+  "message": "Data profil berhasil diambil.",
+  "data": {
+    "id": 1,
+    "name": "Satrio Dwi Saipul Bagus",
+    "title": "Mahasiswa Teknik Informatika | Web Developer",
+    "email": "satriodwisaipulbagus@gmail.com"
+  }
+}
+```
+
+Nama field di JSON (`name`, `title`, `avatar_url`, `repo_url`, `icon_class`) sengaja dipetakan dari kolom database (`full_name`, `headline`, `photo_url`, `github_url`, `icon`), sehingga struktur tabel bisa berubah tanpa merusak frontend.
+
+### Perbedaan Routing API: Laravel 10 vs Laravel 11
+
+- **Laravel 10:** `routes/api.php` sudah tersedia sejak instalasi dan terdaftar lewat `app/Http/Kernel.php` dan `RouteServiceProvider`, jadi tidak perlu langkah tambahan.
+- **Laravel 11 (yang saya pakai):** skeleton dibuat ramping sehingga `routes/api.php` tidak ada. File itu dibuat dengan `php artisan install:api`, yang juga menambahkan baris `api:` di `bootstrap/app.php`, memasang Laravel Sanctum, dan membuat tabel `personal_access_tokens`.
+
+### N+1 Query Problem
+
+N+1 terjadi ketika aplikasi mengambil N data induk dengan 1 query, lalu menjalankan 1 query lagi untuk setiap data induk itu guna mengambil relasinya. Misalnya 3 proyek tanpa `with()` menghasilkan 1 + 3 = 4 query, dan 100 proyek menghasilkan 101 query, sehingga API makin lambat seiring bertambahnya data.
+
+Solusinya adalah eager loading: `Project::with('skills')->get()`. Eloquent hanya menjalankan 2 query (satu untuk proyek, satu untuk semua skill dari proyek-proyek itu), berapa pun jumlah proyeknya. Eager loading dipakai di `projects()` dan `projectDetail()`.
 
 ## Screenshot
 
@@ -141,3 +188,33 @@ php artisan db:seed --class=PortfolioSeeder   # isi ulang tanpa menghapus tabel
 **Uji relasi many-to-many di Tinker**
 
 ![Hasil Tinker](docs/tinker.png)
+
+### Pengujian API (Latihan 5a)
+
+**Panel status API di halaman welcome**
+
+![Panel API di halaman welcome](docs/api-welcome.png)
+
+**GET /api/portfolio/profile (200 OK)**
+
+![Endpoint profile](docs/api-profile.png)
+
+**GET /api/portfolio/skills (200 OK)**
+
+![Endpoint skills](docs/api-skills.png)
+
+**GET /api/portfolio/projects (200 OK)**
+
+![Endpoint projects](docs/api-projects.png)
+
+**GET /api/portfolio/experiences (200 OK)**
+
+![Endpoint experiences](docs/api-experiences.png)
+
+**GET /api/portfolio/certificates (200 OK)**
+
+![Endpoint certificates](docs/api-certificates.png)
+
+**GET /api/portfolio/projects/slug-tidak-ada (404 Not Found)**
+
+![Endpoint 404](docs/api-404.png)
