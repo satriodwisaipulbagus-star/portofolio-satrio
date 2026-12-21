@@ -1,11 +1,11 @@
-# Portofolio Web - Latihan 5b (RESTful API - POST & Validasi)
+# Portofolio Web - Latihan 6 (Integrasi Frontend & Backend dengan Fetch API)
 
 | Identitas | Keterangan |
 |:---|:---|
 | Nama | Satrio Dwi Saipul Bagus |
 | NPM | 24312117 |
 | Kelas | IF 24 CX |
-| Branch | `Lat-5b_RestAPI_POST` |
+| Branch | `Lat-6_FetchIntegrasi` |
 
 ## Versi yang Dipakai dan Alasannya
 
@@ -17,14 +17,18 @@
 
 ## Cara Menjalankan
 
+Tidak perlu `npm`: CSS Tailwind sudah dikompilasi dan ikut di repository (`public/css/portfolio.css`).
+
 ```bash
 composer install
-cp .env.example .env
+cp .env.example .env              # sudah berisi konfigurasi MySQL (XAMPP)
 php artisan key:generate
-# buat database portofolio_web, lalu isi DB_* dan DB_COLLATION=utf8mb4_unicode_ci di .env
-php artisan migrate:fresh --seed
+# nyalakan MySQL, lalu buat database kosong bernama portofolio_web
+php artisan migrate:fresh --seed  # mengisi 12 skill, 3 proyek, 2 sertifikat, dst.
 php artisan serve
 ```
+
+Buka `http://127.0.0.1:8000` untuk halaman portofolio, dan `http://127.0.0.1:8000/welcome` untuk halaman welcome (kartu identitas dan panel API dari latihan sebelumnya).
 
 ## Skema Database (ERD)
 
@@ -127,6 +131,7 @@ php artisan db:seed --class=PortfolioSeeder   # isi ulang tanpa menghapus tabel
 | `php artisan make:controller Api/PortfolioController --api` | Membuat controller API di subfolder `Api/`. |
 | `php artisan route:list --path=api/portfolio` | Melihat daftar rute API portofolio. |
 | `php artisan route:clear` | Membersihkan cache rute setelah `routes/api.php` diubah. |
+| `php artisan config:publish cors` | Membuat berkas `config/cors.php` (tidak ada secara bawaan di Laravel 11). |
 | `php artisan make:request StoreMessageRequest` | Membuat kelas Form Request untuk validasi. |
 
 ## RESTful API (Latihan 5a)
@@ -215,6 +220,56 @@ Pesan kesalahan ditulis dalam Bahasa Indonesia, dan respons gagal selalu berupa 
 - **Anti-XSS:** `strip_tags()` menghapus tag HTML sebelum disimpan, agar skrip berbahaya tidak tereksekusi saat admin membuka pesan nanti.
 - **Rate limiting:** `throttle:5,1` membatasi spam dari satu alamat IP.
 
+## Integrasi Frontend dan Backend (Latihan 6)
+
+Halaman portofolio dari Latihan 3 dipindahkan ke Laravel sebagai view Blade, lalu bagian yang tadinya statis kini diambil dari database lewat API.
+
+| Bagian halaman | Sumber data | Fungsi di `public/js/portfolio.js` |
+|:---|:---|:---|
+| Skills (dikelompokkan per kategori, dengan badge level) | `GET /api/portfolio/skills` | `loadSkills()` |
+| Projects (kartu, tag teknologi, tautan) | `GET /api/portfolio/projects?per_page=20` | `loadProjects()` |
+| Certificates | `GET /api/portfolio/certificates` | `loadCertificates()` |
+| Formulir kontak | `POST /api/portfolio/messages` | submit handler `contact-form` |
+| Statistik GitHub | `GET https://api.github.com/users/satriodwisaipulbagus-star` | `loadGitHubStats()` |
+
+### Berkas yang terlibat
+
+| Berkas | Fungsi |
+|:---|:---|
+| `resources/views/portofolio.blade.php` | Halaman portofolio (Latihan 3) dengan kontainer dinamis |
+| `public/js/portfolio.js` | Seluruh logika fetch, render DOM, skeleton, dan formulir |
+| `public/assets/js/app.js` | Animasi dan interaksi dari Latihan 3 (menu, tema, tab); handler formulir `mailto` dihapus |
+| `resources/css/portfolio.css` | Sumber Tailwind CSS v4 |
+| `public/css/portfolio.css` | Hasil kompilasi Tailwind (sudah di-commit) |
+| `routes/web.php` | `/` menampilkan portofolio, `/welcome` menampilkan welcome bawaan |
+| `config/cors.php` | Daftar origin yang boleh mengakses `api/*` (dibuat dengan `php artisan config:publish cors`) |
+
+Kalau class Tailwind di Blade atau JS diubah, kompilasi ulang CSS-nya:
+
+```bash
+npm install -D @tailwindcss/cli tailwindcss
+npx @tailwindcss/cli -i resources/css/portfolio.css -o public/css/portfolio.css --minify
+```
+
+### Pemetaan field API ke tampilan
+
+| Tampilan | Field JSON |
+|:---|:---|
+| Skill | `name`, `category`, `level` |
+| Proyek | `title`, `summary`, `thumbnail_url`, `demo_url`, `repo_url`, `skills[].name` |
+| Sertifikat | `title`, `issuer`, `issued_date_readable`, `credential_url` |
+| Formulir | `sender_name`, `sender_email`, `subject`, `body` |
+
+### Penanganan state
+
+- **Loading:** kartu skeleton (`animate-pulse`) tampil selama data diambil.
+- **Empty state:** pesan ramah muncul kalau tabel di database masih kosong atau pencarian tidak menemukan hasil.
+- **Error state:** kalau server mati, muncul pesan galat dengan tombol "Coba lagi".
+- **Formulir:** tombol terkunci dengan spinner saat mengirim. Status `201` menampilkan toast hijau dan mengosongkan formulir. Status `422` menampilkan pesan error tepat di bawah field yang salah. Status `429` menampilkan pesan agar menunggu 1 menit.
+- **Pencarian proyek:** memfilter judul, ringkasan, deskripsi, dan teknologi di sisi klien dengan debounce 350 ms.
+- **Keamanan tampilan:** semua data dari database di-escape sebelum masuk `innerHTML`, dan hanya tautan `http(s)` atau path lokal yang diterima.
+- **CORS:** diatur di `config/cors.php`, hanya mengizinkan `127.0.0.1` dan `localhost` pada port 8000 dan 5173. Halaman ini dilayani dari origin yang sama dengan API, jadi tidak membutuhkan izin CORS. Pengaturan ini disiapkan untuk frontend yang berjalan di port lain, misalnya Vite di port 5173. Di production, daftar origin harus diganti dengan domain frontend yang sebenarnya.
+
 ## Screenshot
 
 **Halaman welcome (dari Latihan 4a)**
@@ -276,3 +331,21 @@ Pesan kesalahan ditulis dalam Bahasa Indonesia, dan respons gagal selalu berupa 
 **Data pesan tersimpan di tabel `messages`**
 
 ![Tabel messages](docs/db-messages.png)
+
+### Integrasi Fetch API (Latihan 6)
+
+**Halaman portofolio dengan data dari database**
+
+![Halaman portofolio](docs/fetch-halaman.png)
+
+**Loading skeleton saat data diambil (Network throttling)**
+
+![Skeleton loading](docs/fetch-skeleton.png)
+
+**Validasi 422 tampil inline di bawah field**
+
+![Validasi 422 inline](docs/fetch-422.png)
+
+**Pengiriman sukses (201) dengan toast notifikasi**
+
+![Toast sukses 201](docs/fetch-201.png)

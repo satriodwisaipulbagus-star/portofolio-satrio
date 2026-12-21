@@ -1,0 +1,69 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 3109 >>
+stream
+0.040 0.080 0.170 rg 0 710 595 132 re f
+BT /F2 10 Tf 0.640 0.790 1.000 rg 1 0 0 1 44 811 Tm (DUMMY CV - DEMONSTRATION ONLY) Tj ET
+BT /F2 25 Tf 1.000 1.000 1.000 rg 1 0 0 1 44 776 Tm (Satrio Dwi Saipul Bagus) Tj ET
+BT /F1 12 Tf 0.870 0.910 0.980 rg 1 0 0 1 44 751 Tm (Informatics Student | Web Development) Tj ET
+BT /F2 9 Tf 1.000 0.780 0.550 rg 1 0 0 1 44 728 Tm (Draft mockup. Replace NPM and verify all details before sharing.) Tj ET
+BT /F2 10 Tf 0.120 0.360 0.820 rg 1 0 0 1 44 688 Tm (CONTACT) Tj ET
+0.770 0.830 0.920 RG 0.8 w 44 682 m 551 682 l S
+BT /F1 9 Tf 0.370 0.430 0.520 rg 1 0 0 1 44 669 Tm (Email: satriodwisaipulbagus@gmail.com   NPM: [add student number]) Tj ET
+BT /F1 9 Tf 0.370 0.430 0.520 rg 1 0 0 1 44 653 Tm (Location: Bandar Lampung, Indonesia) Tj ET
+BT /F2 10 Tf 0.120 0.360 0.820 rg 1 0 0 1 44 630 Tm (PROFILE) Tj ET
+0.770 0.830 0.920 RG 0.8 w 44 624 m 551 624 l S
+BT /F1 9 Tf 0.200 0.250 0.340 rg 1 0 0 1 44 611 Tm (Informatics student at Universitas Teknokrat Indonesia interested in web development and) Tj ET
+BT /F1 9 Tf 0.200 0.250 0.340 rg 1 0 0 1 44 598 Tm (data analysis. Focused on building responsive interfaces and learning through practical) Tj ET
+BT /F1 9 Tf 0.200 0.250 0.340 rg 1 0 0 1 44 585 Tm (projects.) Tj ET
+BT /F2 10 Tf 0.120 0.360 0.820 rg 1 0 0 1 44 565 Tm (EDUCATION) Tj ET
+0.770 0.830 0.920 RG 0.8 w 44 559 m 551 559 l S
+BT /F2 9 Tf 0.120 0.160 0.240 rg 1 0 0 1 44 546 Tm (2024 - Present | S1 Teknik Informatika | Universitas Teknokrat Indonesia) Tj ET
+BT /F1 9 Tf 0.120 0.160 0.240 rg 1 0 0 1 44 529 Tm (2021 - 2024 | SMK | SMKN 1 Way Panji, Lampung Selatan) Tj ET
+BT /F2 10 Tf 0.120 0.360 0.820 rg 1 0 0 1 44 500 Tm (PROJECT EXPERIENCE) Tj ET
+0.770 0.830 0.920 RG 0.8 w 44 494 m 551 494 l S
+BT /F2 9 Tf 0.120 0.160 0.240 rg 1 0 0 1 44 481 Tm (2026 | Personal Portfolio Website | Front-end Developer) Tj ET
+BT /F1 9 Tf 0.200 0.250 0.340 rg 1 0 0 1 44 465 Tm (Built this responsive portfolio interface using HTML, Tailwind CSS, JavaScript, and Vite.) Tj ET
+BT /F2 10 Tf 0.120 0.360 0.820 rg 1 0 0 1 44 423 Tm (SKILLS) Tj ET
+0.770 0.830 0.920 RG 0.8 w 44 417 m 551 417 l S
+BT /F1 9 Tf 0.120 0.160 0.240 rg 1 0 0 1 44 404 Tm (Frontend: HTML, CSS, Tailwind CSS, JavaScript) Tj ET
+BT /F1 9 Tf 0.120 0.160 0.240 rg 1 0 0 1 44 387 Tm (Backend and database: PHP, Laravel, MySQL) Tj ET
+BT /F1 9 Tf 0.120 0.160 0.240 rg 1 0 0 1 44 370 Tm (Tools: Git, GitHub, VS Code, XAMPP) Tj ET
+BT /F2 10 Tf 0.120 0.360 0.820 rg 1 0 0 1 44 341 Tm (CERTIFICATES) Tj ET
+0.770 0.830 0.920 RG 0.8 w 44 335 m 551 335 l S
+BT /F2 9 Tf 0.120 0.160 0.240 rg 1 0 0 1 44 322 Tm (Introduction to Data Science | GSP Academy via Cisco Networking Academy) Tj ET
+BT /F1 8 Tf 0.370 0.430 0.520 rg 1 0 0 1 44 306 Tm (Completed 28 February 2026 | Original certificate supplied by the owner) Tj ET
+BT /F1 8 Tf 0.370 0.430 0.520 rg 1 0 0 1 44 282 Tm (The separate Web Development sample certificate is a non-valid layout dummy.) Tj ET
+0.770 0.830 0.920 RG 0.8 w 44 72 m 551 72 l S
+BT /F2 8 Tf 0.650 0.220 0.120 rg 1 0 0 1 44 53 Tm (DUMMY CV: NPM, links, and claims must be checked before real use.) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+3557
+%%EOF

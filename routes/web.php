@@ -1,12 +1,13 @@
 <?php
 
-use App\Http\Controllers\PortofolioController;
 use Illuminate\Support\Facades\Route;
 
-// Halaman welcome: kartu identitas (Lat 4a) dan panel status API (Lat 5a)
+// Halaman portofolio utama (Latihan 3) yang kini mengambil datanya dari API (Latihan 6)
 Route::get('/', function () {
-    return view('welcome');
+    return view('portofolio');
 });
 
-// Halaman portofolio tambahan (data dari database)
-Route::get('/portofolio', [PortofolioController::class, 'index']);
+// Halaman welcome bawaan Laravel (kartu identitas Lat 4a dan panel API Lat 5a)
+Route::get('/welcome', function () {
+    return view('welcome');
+});
